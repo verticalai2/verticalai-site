@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostic gratuit — Vertical AI</title>
+  <meta name="description" content="Évaluez la maturité numérique de votre PME en 2 minutes. Diagnostic gratuit et confidentiel par Vertical AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2E75B6',
+            dark: '#1A1A2E',
+            light: '#F8F9FA',
+            accent: { green: '#10B981', red: '#DC2626', amber: '#D97706' }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-sans" style="background: #FFFFFF;">
+
+  <!-- Navbar -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-bold" style="color: #1A1A2E; font-size: 1.5rem;">Vertical AI</a>
+      <a href="index.html" class="text-sm font-medium" style="color: #4B5563;">Retour au site</a>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       SCREEN 1: Quiz
+       ============================================ -->
+  <section id="screen-quiz" class="min-h-screen flex items-center pt-20">
+    <div class="max-w-2xl mx-auto px-6 py-16 w-full">
+      <!-- Progress -->
+      <div class="mb-10">
+        <div class="flex justify-between items-center mb-3">
+          <span id="progress-text" class="text-sm font-medium" style="color: #6B7280;">Question 1/10</span>
+          <a href="index.html" class="text-sm" style="color: #9CA3AF;">Quitter</a>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-fill" class="progress-bar-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Area -->
+      <div id="question-area"></div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 2: Capture Form
+       ============================================ -->
+  <section id="screen-form" class="min-h-screen flex items-center pt-20 hidden">
+    <div class="max-w-lg mx-auto px-6 py-16 w-full">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3" style="color: #1A1A2E;">
+        Votre diagnostic est prêt.
+      </h2>
+      <p class="text-base mb-8" style="color: #4B5563;">
+        Entrez vos informations pour voir vos résultats.
+      </p>
+
+      <form id="capture-form" class="space-y-5">
+        <!-- FormSubmit config -->
+        <input type="hidden" name="_subject" value="Nouveau diagnostic — Vertical AI">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div>
+          <label class="form-label" for="prenom">Prénom <span style="color: #DC2626;">*</span></label>
+          <input type="text" id="prenom" name="Prénom" class="form-input" placeholder="Votre prénom" required>
+        </div>
+
+        <div>
+          <label class="form-label" for="courriel">Courriel professionnel <span style="color: #DC2626;">*</span></label>
+          <input type="email" id="courriel" name="Courriel" class="form-input" placeholder="nom@entreprise.com" required>
+        </div>
+
+        <div>
+          <label class="form-label" for="entreprise">Nom de l'entreprise <span style="color: #DC2626;">*</span></label>
+          <input type="text" id="entreprise" name="Entreprise" class="form-input" placeholder="Votre entreprise" required>
+        </div>
+
+        <div>
+          <label class="form-label" for="employes">Nombre d'employés <span style="color: #DC2626;">*</span></label>
+          <select id="employes" name="Nombre employés" class="form-input" required>
+            <option value="" disabled selected>Sélectionnez</option>
+            <option value="1-5">1-5</option>
+            <option value="6-15">6-15</option>
+            <option value="16-30">16-30</option>
+            <option value="31-50">31-50</option>
+            <option value="50+">50+</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" for="telephone">Téléphone <span class="text-xs font-normal" style="color: #9CA3AF;">(optionnel)</span></label>
+          <input type="tel" id="telephone" name="Téléphone" class="form-input" placeholder="514-000-0000">
+        </div>
+
+        <p class="text-xs" style="color: #9CA3AF;">
+          Confidentiel. On ne partage jamais vos données.
+        </p>
+
+        <button type="submit" class="btn-primary w-full text-center py-4">
+          Voir mes résultats
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 3: Results
+       ============================================ -->
+  <section id="screen-results" class="min-h-screen pt-20 hidden">
+    <div class="max-w-3xl mx-auto px-6 py-16 results-section">
+
+      <!-- Score Global -->
+      <div class="text-center mb-12">
+        <p class="text-sm font-medium uppercase tracking-wide mb-6" style="color: #6B7280;">Votre score global</p>
+
+        <div class="gauge-circle mx-auto mb-6">
+          <svg viewBox="0 0 160 160">
+            <circle class="gauge-bg" cx="80" cy="80" r="72"></circle>
+            <circle class="gauge-fill" id="gauge-fill" cx="80" cy="80" r="72" stroke-dasharray="0" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="gauge-score">
+            <div class="score-number" id="score-number">0</div>
+            <div class="score-total">/ 30</div>
+          </div>
+        </div>
+
+        <p class="text-xl font-bold mb-3" id="level-label" style="color: #1A1A2E;">—</p>
+        <p class="text-base max-w-lg mx-auto leading-relaxed" id="level-message" style="color: #4B5563;">—</p>
+      </div>
+
+      <!-- Category Cards -->
+      <div class="mb-10">
+        <h3 class="text-xl font-bold mb-6" style="color: #1A1A2E;">Votre portrait par catégorie</h3>
+        <div id="category-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section mb-8">
+        <h3 class="text-xl md:text-2xl font-bold mb-3" style="color: #1A1A2E;">
+          Votre diagnostic révèle des opportunités concrètes.
+        </h3>
+        <p class="text-base mb-6" style="color: #4B5563;">
+          Prenez un appel découverte gratuit de 30 minutes.
+        </p>
+        <a id="cta-booking" href="https://cal.com/steven-fleurent-cdf2xq/30min" target="_blank" rel="noopener" class="btn-primary text-base py-4 px-8 inline-block">
+          Discuter de mes résultats avec un expert
+        </a>
+        <p class="text-sm mt-4" style="color: #9CA3AF;">
+          Ou écrivez-nous à <a href="mailto:info@verticalai.ca" class="underline" style="color: #2E75B6;">info@verticalai.ca</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10" style="border-top: 1px solid #E5E7EB;">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="font-semibold text-base mb-1" style="color: #1A1A2E;">Vertical AI</p>
+      <p class="text-sm mb-3" style="color: #6B7280;">Consultation en données &amp; IA pour PME québécoises</p>
+      <a href="mailto:info@verticalai.ca" class="text-sm underline" style="color: #2E75B6;">info@verticalai.ca</a>
+      <p class="text-xs mt-4" style="color: #9CA3AF;">&copy; 2026 Vertical AI. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>lucide.createIcons();</script>
+  <!-- Diagnostic Logic -->
+  <script src="js/diagnostic.js"></script>
+</body>
+</html>
